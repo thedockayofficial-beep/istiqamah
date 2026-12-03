@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-theme="dark" data-phase="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Istiqāmah</title>
+  <meta name="description" content="A private habit tracker for Qur’ān, Qiyām al-Layl, reading, exercise, medication and blood pressure, anchored to the prayer times.">
+  <meta name="theme-color" content="#05081A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+Display:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="stars"></div><div class="glow"></div></div>
+  <main id="main" class="main"><div class="boot"><p class="ar-big" lang="ar" dir="rtl">بِسْمِ اللَّهِ</p></div></main>
+  <nav id="nav" class="nav" aria-label="Main"></nav>
+  <div id="sheet-root"></div>
+  <div id="report-root"></div>
+  <button id="install-btn" class="install-btn" hidden>Install app</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px">Istiqāmah needs JavaScript turned on.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

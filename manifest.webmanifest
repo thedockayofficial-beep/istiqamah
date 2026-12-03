@@ -1,0 +1,104 @@
+{
+  "name": "Istiqāmah: Habits",
+  "short_name": "Istiqāmah",
+  "description": "Private habit tracker for Qur’ān, Qiyām al-Layl, reading, exercise, medication and blood pressure, anchored to the prayer times.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05081A",
+  "theme_color": "#05081A",
+  "categories": [
+    "health",
+    "lifestyle",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Read Qur’ān",
+      "short_name": "Qur’ān",
+      "description": "Log Qur’ān reading",
+      "url": "./?go=quran",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Check my BP",
+      "short_name": "Check BP",
+      "description": "Start a guided blood pressure check",
+      "url": "./?go=bp",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Morning 10 workout",
+      "short_name": "Morning 10",
+      "description": "Guided 10-minute bodyweight circuit",
+      "url": "./?go=morning10",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Today's medicines",
+      "short_name": "Medicines",
+      "description": "Mark today's doses",
+      "url": "./?go=meds",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Log 50 push-ups",
+      "short_name": "Push-ups",
+      "description": "Log your daily minimum",
+      "url": "./?go=pushups",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
