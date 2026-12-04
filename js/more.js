@@ -13,8 +13,9 @@ import { gcal, redirectUri, needsSync, sync as gcalSyncNow, disconnect as gcalDi
 import { dayStreakCard } from './screens.js';
 import * as D from './drive.js';
 import { figure, startFigures } from './workout.js';
+import { stepsOn, stepsGoal } from './steps.js';
 
-const VERSION = '1.6.0';
+const VERSION = '1.7.0';
 const MENU_TINT = { library: 'reading', exercise: 'exercise', reminders: 'tahajjud', excused: 'quran', ramadan: 'tahajjud', habits: 'reading', prayer: 'quran', appearance: 'bp', backup: 'meds', about: 'meds' };
 const DOWS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -42,6 +43,7 @@ views.more = () => {
       <button class="row" data-a="sub" data-v="${id}"><span class="row-icon tint h-${MENU_TINT[id]}">${ICON[ic]}</span>
       <div class="row-main"><b>${t}</b><small>${s}</small></div>${ICON.chevron}</button>`).join('')}</section>`;
 };
+actions.openSteps = () => { app.tab = 'health'; app.healthSeg = 'steps'; app.sub = null; rerender(); window.scrollTo(0, 0); };
 actions.sub = d => { app.sub = d.v; history.pushState({ sub: d.v }, ''); rerender(); window.scrollTo(0, 0); };
 actions.subBack = () => { if (history.state && history.state.sub) history.back(); else { app.sub = null; rerender(); } };
 
@@ -85,6 +87,7 @@ SUB.exercise = () => {
     <section class="card"><div class="card-head"><h3>This week</h3><span class="${w.met ? 'mint-text' : 'muted'}">${w.met ? 'Target met' : 'In progress'}</span></div>
       <div class="stats3 flat"><div class="stat"><b>${w.eq}</b><span>of ${w.needMin} min</span></div><div class="stat"><b>${w.strength}</b><span>of ${w.needStr} strength days</span></div><div class="stat"><b>${w.activeDays}</b><span>active days</span></div></div>
       <button class="btn primary block" data-a="openExercise">${ICON.plus}<span>Log exercise</span></button></section>
+    <button class="row card-row h-steps" data-a="openSteps"><span class="hicon i-steps">${ICON.steps}</span><div class="row-main"><b>Steps</b><small>${stepsOn(todayKey()).toLocaleString()} today · goal ${stepsGoal().toLocaleString()} · counted by your phone</small></div>${ICON.chevron}</button>
     <section class="card m10-card h-exercise"><div class="m10-figs">${['squat', 'lunge', 'pushup', 'climber', 'wallsit'].map(m => figure(m, { cls: 'live' })).join('')}</div>
       <div class="card-head"><h3>Morning 10</h3><span class="muted">10 min · no equipment</span></div>
       <p class="small muted">Guided circuit for busy mornings: arm circles, then 2 rounds of squats, reverse lunges, push-ups, mountain climbers and a wall sit. Animated, with a timer, beeps and optional voice.</p>

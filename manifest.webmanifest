@@ -75,6 +75,19 @@
       ]
     },
     {
+      "name": "My steps",
+      "short_name": "Steps",
+      "description": "Today's steps",
+      "url": "./?go=steps",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Today's medicines",
       "short_name": "Medicines",
       "description": "Mark today's doses",

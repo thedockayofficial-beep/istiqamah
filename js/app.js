@@ -8,6 +8,7 @@ import './screens.js';
 import './share.js';
 import './ble.js';
 import './workout.js';
+import { takeStepsFromUrl } from './steps.js';
 import { autoBackupIfDue } from './more.js';
 import { celebrate } from './visuals.js';
 import { takeRedirect, disconnect as gcalDisconnect } from './gcal.js';
@@ -205,8 +206,11 @@ async function boot() {
   buildNav();
   const toDrive = back && back.pending.startsWith('drive');
   if (back) { app.tab = 'more'; app.sub = toDrive ? 'backup' : 'reminders'; }
+  const stepsMsg = await takeStepsFromUrl(); // tapped the MacroDroid "Steps today" notification?
+  if (stepsMsg) { app.tab = 'health'; app.healthSeg = 'steps'; }
   const go = handleShortcut();
   render();
+  if (stepsMsg) toast(stepsMsg, { ms: 5000 });
   if (go) go();
   if (back && back.error) toast(back.error, { ms: 7000 });
   else if (back && back.pending === 'drive-backup') actions.driveBackup();
@@ -232,6 +236,7 @@ function handleShortcut() {
   const go = new URLSearchParams(location.search).get('go');
   if (!go) return null;
   history.replaceState(null, '', location.pathname);
+  if (go === 'steps') { app.tab = 'health'; app.healthSeg = 'steps'; return null; }
   if (go === 'meds') { app.tab = 'health'; app.healthSeg = 'meds'; return null; }
   if (go === 'bp') { app.tab = 'health'; app.healthSeg = 'bp'; return () => actions.bpStart(); }
   if (go === 'quran') { app.tab = 'quran'; return () => actions.openQuran({ mode: 'tilawah' }); }

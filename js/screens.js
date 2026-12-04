@@ -13,6 +13,7 @@ import { doseRow } from './health.js';
 import { gring, ringStack, skyArc, moonPhaseOf, heatmap, juzMap } from './visuals.js';
 import { needsSync, gcal } from './gcal.js';
 import { driveDue } from './drive.js';
+import { stepsOn } from './steps.js';
 
 const statusKey = id => id === 'tahajjud' ? currentNightKey(settings()) : todayKey();
 
@@ -38,6 +39,8 @@ function habitCard(id) {
   } else if (id === 'exercise') {
     const w = L.exerciseWeek(L.weekStart(k)), ds = L.exerciseDayStreak();
     sub = `${ds.cur ? `<span class="flame lit inline">${ICON.flame}<b>${ds.cur.toLocaleString()}</b></span> days${ds.atRisk ? ' · train today to keep it' : ''} · ` : ''}${[L.exerciseReps(k) ? `${L.exerciseReps(k)} push-ups` : '', L.exerciseMinutes(k) ? `${L.exerciseMinutes(k)} min` : ''].filter(Boolean).join(' + ') || 'nothing yet'} today · week ${w.eq}/${w.needMin} min`;
+    const stp = stepsOn(k);
+    if (stp) sub += ` · <span class="steps-inline">${ICON.steps}${stp.toLocaleString()} steps</span>`;
   } else if (id === 'bp') {
     const rs = L.rowsOn('bp', k).sort((a, b) => new Date(b.at) - new Date(a.at));
     sub = rs.length ? `Latest ${rs[0].avg.sys}/${rs[0].avg.dia} · ${L.bpPeriods(k)} of ${h.full} check${h.full > 1 ? 's' : ''}` : (h.full > 1 ? 'Morning and evening check' : 'One check today');

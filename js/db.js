@@ -2,8 +2,8 @@
 // and every change is written straight through to IndexedDB on the phone.
 
 const DB_NAME = 'istiqamah';
-const DB_VERSION = 1;
-export const STORES = ['settings', 'quran', 'tahajjud', 'books', 'reading', 'workouts', 'meds', 'doses', 'bp', 'excused'];
+const DB_VERSION = 2;
+export const STORES = ['settings', 'quran', 'tahajjud', 'books', 'reading', 'workouts', 'meds', 'doses', 'bp', 'excused', 'steps'];
 
 let idb = null;
 export const mem = {};

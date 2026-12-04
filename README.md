@@ -103,10 +103,29 @@ The backup lives in Drive's hidden app folder, so it isn't in your file list. To
 
 - **Morning 10** (Today → Exercise card → *Morning 10*, More → Exercise, or the home-screen shortcut): a guided 10-minute bodyweight circuit for working mornings. One minute of arm circles, then 2 rounds of squats, reverse lunges, push-ups, mountain climbers and a wall sit (40 seconds each, 15 seconds rest). Each move has an animated figure and a form cue; a countdown ring, beeps and vibration mark every change, and it can say the moves out loud. The screen stays on while it runs. **Gentle** swaps in wall push-ups and marching, with shorter work and longer rests. When you finish, enter your push-ups and it saves to the exercise log, keeping your daily streak and counting as a strength day.
 
-- **Home-screen shortcuts:** long-press the Istiqāmah icon for *Read Qur'ān*, *Check my BP*, *Morning 10*, *Today's medicines* and *Log 50 push-ups* (some phones show only the first four). Drag one onto the home screen for one-tap access. (Android doesn't allow widgets for web apps; this is the closest thing.) If they don't appear after an update, remove the app icon and install again from Chrome; your data is kept.
+- **Home-screen shortcuts:** long-press the Istiqāmah icon for *Read Qur'ān*, *Check my BP*, *Morning 10*, *My steps*, *Today's medicines* and *Log 50 push-ups* (some phones show only the first four). Drag one onto the home screen for one-tap access. (Android doesn't allow widgets for web apps; this is the closest thing.) If they don't appear after an update, remove the app icon and install again from Chrome; your data is kept.
 - **Share my khatm:** Qur'ān tab → **Share my khatm card** makes a picture of your progress (or a completed khatm) to share on WhatsApp or save. Nothing is shared unless you tap Share.
 - **Bluetooth BP monitor (beta):** Health → Blood pressure → **Import from a Bluetooth monitor**. Works with monitors that use the standard Bluetooth blood-pressure service (many Omron, A&D and Beurer models). Put the monitor in pairing/transfer mode, tap Connect, pick it in the list, then tick and save the readings. Some models only talk to their own app; then keep typing readings in.
 
+
+## 10. Steps tracker (counts with the app closed)
+
+**Where:** Health → **Steps** (also More → Exercise → Steps, the *My steps* home-screen shortcut, and today's count on the Exercise card on Today).
+
+**How it counts in the background:** a web app can't read the phone's sensors while it is closed, so the counting is done by your phone's built-in step-counter chip, which counts all day anyway. The free **MacroDroid** macro *Istiqāmah steps* reads that chip every 15 minutes (and at 23:58), keeps today's total and the last 6 days, and shows a quiet **“Steps today: …”** notification. Tap the notification and the app opens and saves the numbers. If you don't tap it for a few days, the next tap still fills in up to 6 earlier days.
+
+**Set up (once, about 3 minutes):**
+1. Install **MacroDroid** from the Play Store (the same app as the alarms).
+2. On the phone, open **https://macrodroidlink.com/m/GpgE49DogLt_** and import the macro (the link works until 11 Dec 2026). After that, use the file `macros/istiqamah-steps.macro` from this repo, or the **download the macro file** link in Health → Steps: open it with MacroDroid.
+3. Allow **Physical activity** when MacroDroid asks.
+4. Settings → Apps → MacroDroid → Battery → **Unrestricted** (otherwise Android may pause it).
+
+**Good to know:**
+- It starts from 0 when the macro is first installed; earlier days can be typed in with **Enter steps**.
+- The midnight split is accurate to about 15 minutes (steps taken between the last reading and midnight count for the next day).
+- A phone restart is handled; a few steps around the restart may be missed.
+- A number you type in for a day is kept even if the phone later sends a different one. Delete it in History to go back to the phone count.
+- Phone step counts are estimates, not medical measurements. If your doctor gave you an activity target, use that as your goal.
 
 ---
 
@@ -174,6 +193,7 @@ Tick each one. Use a test entry, then delete it with the undo button or edit it.
 - [ ] Morning 10: the figures move, the ring counts down, it beeps at each change, and the phone screen stays on. Finishing and saving adds it to the exercise log and the streak.
 - [ ] Long-press the app icon: the four shortcuts appear, and *Check my BP* opens the guided check.
 - [ ] Qur'ān tab → Share my khatm card: the picture shows your page, juz' and both dates; Share opens WhatsApp etc.
+- [ ] Steps: after importing the MacroDroid macro, a “Steps today” notification appears within 15 minutes; tapping it opens Health → Steps with the same number. Walk for a few minutes, wait 15 minutes, tap again: the number goes up.
 - [ ] (If you have a Bluetooth monitor) Import from a Bluetooth monitor: readings arrive and save with the right time.
 
 ---

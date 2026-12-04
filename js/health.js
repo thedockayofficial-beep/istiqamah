@@ -7,6 +7,7 @@ import { seg, toggle, live } from './sheets.js';
 import { ICON } from './icons.js';
 import { bpGauge, gring } from './visuals.js';
 import { todayKey, addDays, fmtTime, hhmm, keyOf } from './prayer.js';
+import { stepsView } from './steps.js';
 
 const FREQ = { daily: 'Every day', alternate: 'Every other day', days: 'Specific days', asNeeded: 'Only when needed' };
 const DOWS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -37,12 +38,13 @@ export function doseRow(d) {
 
 // ---------------------------------------------------------------- view
 views.health = () => `
-  <header class="page-head"><h1>Health</h1><p class="sub">Medication and blood pressure</p></header>
-  <div class="tabs2">
-    <button class="${app.healthSeg === 'meds' ? 'on' : ''}" data-a="healthSeg" data-v="meds">${ICON.pill}<span>Medication</span></button>
-    <button class="${app.healthSeg === 'bp' ? 'on' : ''}" data-a="healthSeg" data-v="bp">${ICON.heart}<span>Blood pressure</span></button>
+  <header class="page-head"><h1>Health</h1><p class="sub">Medication, blood pressure and steps</p></header>
+  <div class="tabs2 three">
+    <button class="${app.healthSeg === 'meds' ? 'on' : ''}" data-a="healthSeg" data-v="meds">${ICON.pill}<span>Meds</span></button>
+    <button class="${app.healthSeg === 'bp' ? 'on' : ''}" data-a="healthSeg" data-v="bp">${ICON.heart}<span>BP</span></button>
+    <button class="${app.healthSeg === 'steps' ? 'on' : ''}" data-a="healthSeg" data-v="steps">${ICON.steps}<span>Steps</span></button>
   </div>
-  ${app.healthSeg === 'meds' ? medsView() : bpView()}`;
+  ${app.healthSeg === 'meds' ? medsView() : app.healthSeg === 'steps' ? stepsView() : bpView()}`;
 actions.healthSeg = d => { app.healthSeg = d.v; rerender(); };
 
 function medsView() {

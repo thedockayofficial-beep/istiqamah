@@ -826,3 +826,33 @@ body.wo-open { overflow: hidden; }
 .wo-badge { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; color: #2A1405; background: linear-gradient(135deg, #FF9A5A, #FFC46B); box-shadow: 0 0 0 10px rgba(255,196,107,.15), 0 0 40px rgba(255,154,90,.5); }
 .wo-badge svg { width: 46px; height: 46px; }
 #workout-root .field span { color: #F4F1E8; opacity: .8; }
+
+/* v1.7: steps */
+.h-steps { --c: #3FC7B5; --c2: #7BE0C0; }
+.i-steps { color: #3FC7B5; background: color-mix(in srgb, #3FC7B5 16%, transparent); }
+.tabs2.three { grid-template-columns: 1fr 1fr 1fr; }
+.tabs2.three button { padding: 11px 6px; font-size: 14px; gap: 6px; }
+.st-hero { text-align: center; }
+.st-ring { position: relative; width: 200px; height: 200px; margin: 6px auto 10px; }
+.st-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.st-center svg { width: 26px; height: 26px; color: var(--c); }
+.st-center b { font: 600 40px/1.1 var(--font-display); margin-top: 2px; }
+.st-center span { font-size: 13px; color: var(--text-2); }
+.st-mini { margin: 4px 0 8px; }
+.st-src { margin: 4px 4px 12px; }
+.st-bars { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 10px 0 14px; }
+.st-bar { display: flex; flex-direction: column; align-items: center; }
+.st-plot { position: relative; width: 100%; height: 158px; display: flex; align-items: flex-end; justify-content: center; }
+.st-fill { width: 70%; min-height: 3px; border-radius: 8px 8px 3px 3px; background: color-mix(in srgb, var(--c) 45%, transparent); }
+.st-bar.met .st-fill { background: linear-gradient(180deg, var(--c2), var(--c)); }
+.st-bar.today .st-fill { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 60%, transparent); }
+.st-plot b { position: absolute; top: 0; font-size: 10.5px; color: var(--text-2); font-weight: 700; }
+.st-bar span { height: 22px; line-height: 22px; font-size: 12px; color: var(--text-2); font-weight: 700; }
+.st-bar.today span { color: var(--c); }
+.st-goal { position: absolute; left: 0; right: 0; border-top: 2px dashed color-mix(in srgb, var(--c) 70%, transparent); pointer-events: none; }
+.st-setup ol.steps a { color: var(--gold); font-weight: 700; }
+.steps-inline { display: inline-flex; align-items: center; gap: 3px; }
+.steps-inline svg { width: 14px; height: 14px; color: #3FC7B5; }
+.card-row { width: 100%; margin: 0 0 12px; padding: 14px; gap: 12px; }
+.card-row .hicon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; }
+.card-row .hicon svg { width: 22px; height: 22px; }

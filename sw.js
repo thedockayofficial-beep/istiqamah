@@ -1,11 +1,11 @@
 // Service worker: makes the app open instantly and work offline.
 // Strategy: serve from cache, refresh the cache in the background (so updates arrive on the next launch).
-const CACHE = 'istiqamah-v8';
+const CACHE = 'istiqamah-v9';
 const KEEP = ['istiqamah-snapshots']; // backups kept inside the app
 const SHELL = [
   './', './index.html', './styles.css', './manifest.webmanifest',
   './js/app.js', './js/state.js', './js/db.js', './js/logic.js', './js/prayer.js', './js/data.js',
-  './js/components.js', './js/icons.js', './js/sheets.js', './js/health.js', './js/screens.js', './js/more.js', './js/visuals.js', './js/gcal.js', './js/drive.js', './js/share.js', './js/ble.js', './js/workout.js',
+  './js/components.js', './js/icons.js', './js/sheets.js', './js/health.js', './js/screens.js', './js/more.js', './js/visuals.js', './js/gcal.js', './js/drive.js', './js/share.js', './js/ble.js', './js/workout.js', './js/steps.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/badge-96.png'
 ];
 
